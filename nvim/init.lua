@@ -21,6 +21,20 @@ o.cursorline = true
 -- <leader>cd öffnet den netrw-Explorer im Ordner der aktuellen Datei
 vim.keymap.set('n', '<leader>cd', '<cmd>Ex<CR>', { desc = 'Netrw-Explorer öffnen' })
 
+-- Compile und exekutiere einen c file automatisch mit gcc
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'c',
+  callback = function()
+    vim.keymap.set('n', '<leader>r', function()
+      vim.cmd('write')
+      local src = vim.fn.shellescape(vim.fn.expand('%:p'))
+      local bin = vim.fn.shellescape(vim.fn.expand('%:p:r'))
+      vim.cmd('split')
+      vim.cmd('terminal gcc -Wall -Wextra -g ' .. src .. ' -o ' .. bin .. ' && ' .. bin)
+      vim.cmd('startinsert')  -- direkt tippen können
+    end, { buffer = true, desc = 'C kompilieren & ausführen' })
+  end,
+})
 ------------------------------------------------------------------------
 -- 2. Plugins (vim.pack)
 ------------------------------------------------------------------------
@@ -59,14 +73,15 @@ vim.cmd.colorscheme('gruvbox')  -- setup() muss vorher aufgerufen werden
 -- Zentrale Liste: Treesitter-Parser = Language Server (false = es gibt keinen).
 -- Neue Sprache hier eintragen, dann bekommt sie Highlighting UND Completion.
 local languages = {
+  c      = 'clangd',
   lua    = 'lua_ls',
   vim    = 'vimls',
   vimdoc = false,          -- Hilfedateien: nur Buffer-/Pfad-Completion
   bash   = 'bashls',
   python = 'pyright',
-  toml   = 'taplo',
+--  toml   = 'taplo',
   rust   = 'rust_analyzer',
-  qmljs  = 'qmlls',
+--  qmljs  = 'qmlls',
 }
 
 -- Parser installieren (läuft asynchron; bereits installierte werden übersprungen).
@@ -100,9 +115,9 @@ vim.lsp.config('*', {
   capabilities = require('blink.cmp').get_lsp_capabilities(),
 })
 
-vim.lsp.config('qmlls', {
-  cmd = { 'qmlls6', '-E' },
-})
+-- vim.lsp.config('qmlls', {
+ -- cmd = { 'qmlls6', '-E' },
+-- })
 
 vim.lsp.config('lua_ls', {
   settings = { Lua = {
