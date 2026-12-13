@@ -7,6 +7,8 @@ import Quickshell.Services.UPower
 Scope {
     id: root
 
+    Launcher {}
+
     // false = Seiteninseln direkt neben der Uhr, true = ganz am Rand
     property bool anDenRand: true
 
