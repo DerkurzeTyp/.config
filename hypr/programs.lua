@@ -2,4 +2,4 @@
 
 terminal = "alacritty"
 fileManager = "dolphin"
-menu = "rofi -show drun"
+menu = "qs ipc call launcher toggle"
