@@ -1,0 +1,82 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+
+{
+  "auto_install_extensions": {
+    "lua": true,
+    "material-icon-theme": true,
+    "nvim-nightfox": true,
+  },
+  "project_panel": {
+    "dock": "right",
+  },
+  "outline_panel": {
+    "dock": "right",
+  },
+  "git_panel": {
+    "dock": "right",
+  },
+  "agent": {
+    "dock": "left",
+    "button": false,
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "collaboration_panel": {
+    "dock": "right",
+    "button": false,
+  },
+  "title_bar": {
+    "show_sign_in": false,
+    "show": "hide_in_full_screen",
+  },
+  "show_whitespaces": "none",
+  "ensure_final_newline_on_save": false,
+  "format_on_save": "on",
+  "tab_size": 2,
+  "vim": {
+    "use_smartcase_find": true,
+    "toggle_relative_line_numbers": true,
+  },
+  "toolbar": {
+    "agent_review": false,
+  },
+  "gutter": {
+    "bookmarks": false,
+    "folds": false,
+    "breakpoints": false,
+  },
+  "relative_line_numbers": "enabled",
+  "cursor_animation": {
+    "enabled": true,
+  },
+  "markdown_preview": {
+    "font_family": "MonaspiceAr Nerd Font",
+  },
+  "ui_font_family": "MonaspiceAr Nerd Font",
+  "buffer_font_family": "MonaspiceAr Nerd Font",
+  "session": {
+    "trust_all_worktrees": true,
+  },
+  "accessible_mode": false,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false,
+  },
+  "vim_mode": true,
+  "icon_theme": {
+    "mode": "system",
+    "light": "Material Icon Theme",
+    "dark": "Material Icon Theme",
+  },
+  "ui_font_size": 17.0,
+  "buffer_font_size": 17.0,
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Duskfox - blurred",
+  },
+}
